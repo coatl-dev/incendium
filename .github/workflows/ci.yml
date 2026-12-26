@@ -9,7 +9,7 @@ on:
 
 jobs:
   prek:
-    uses: coatl-dev/workflows/.github/workflows/prek.yml@c162b4f86c1f53e67214af8cf85fca77d41492d5 # v7.1.7
+    uses: coatl-dev/workflows/.github/workflows/prek.yml@fb09a4b9a0f071c947822b90fb94a6f1e39a66c3 # v7.1.9
     with:
       skip-hooks: 'pylint'
       python-version: |
@@ -18,7 +18,7 @@ jobs:
 
   pylint:
     needs: prek
-    uses: coatl-dev/workflows/.github/workflows/pylint.yml@c162b4f86c1f53e67214af8cf85fca77d41492d5 # v7.1.7
+    uses: coatl-dev/workflows/.github/workflows/pylint.yml@fb09a4b9a0f071c947822b90fb94a6f1e39a66c3 # v7.1.9
     with:
       path: 'src'
 
@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Jython
-        uses: coatl-dev/actions/setup-jython@b3c36c73dc16c5ef69450c65c576ec21732ccc78 # v7.1.7
+        uses: coatl-dev/actions/setup-jython@286bc10b5b0e2f5199395dd99c6542b5fc4da210 # v7.2.0
         id: setup-jython
         with:
           jython-version: '2.7.3'
@@ -49,11 +49,11 @@ jobs:
 
   tox-package:
     if: ${{ github.event_name == 'pull_request' }}
-    uses: coatl-dev/workflows/.github/workflows/tox-docker.yml@c162b4f86c1f53e67214af8cf85fca77d41492d5 # v7.1.7
+    uses: coatl-dev/workflows/.github/workflows/tox-docker.yml@fb09a4b9a0f071c947822b90fb94a6f1e39a66c3 # v7.1.9
 
   tox-stubs:
     if: ${{ github.event_name == 'pull_request' }}
-    uses: coatl-dev/workflows/.github/workflows/tox.yml@c162b4f86c1f53e67214af8cf85fca77d41492d5 # v7.1.7
+    uses: coatl-dev/workflows/.github/workflows/tox.yml@fb09a4b9a0f071c947822b90fb94a6f1e39a66c3 # v7.1.9
     with:
       python-versions: |
         3.10

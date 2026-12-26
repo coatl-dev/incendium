@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier
-_commit: 0.6.14
+_commit: 0.6.19
 _src_path: gh:coatl-dev/ignition-copier-templates
 author_email: cesar@coatl.dev
 author_fullname: César Román
@@ -18,3 +18,4 @@ registry_url: https://upload.pypi.org/legacy/
 registry_username: __token__
 upload_registry: true
 use_sourcery: true
+
