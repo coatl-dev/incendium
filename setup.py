@@ -50,9 +50,8 @@ setup(
         "typing;platform_python_implementation == 'Jython'",
     ],
     project_urls={
-        "Documentation": "https://github.com/ignition-devs/incendium/wiki",
-        "Funding": "https://github.com/sponsors/cesarcoatl",
-        "Source": "https://github.com/ignition-devs/incendium",
-        "Tracker": "https://github.com/ignition-devs/incendium/issues",
+        "Documentation": "https://github.com/coatl-dev/incendium/wiki",
+        "Source": "https://github.com/coatl-dev/incendium",
+        "Tracker": "https://github.com/coatl-dev/incendium/issues",
     },
 )

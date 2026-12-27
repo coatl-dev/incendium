@@ -33,9 +33,9 @@ classifiers = [
 dependencies = [
   "ignition-api-stubs",
 ]
-urls.Homepage = "https://github.com/ignition-devs/incendium"
-urls.Source = "https://github.com/ignition-devs/incendium"
-urls.Tracker = "https://github.com/ignition-devs/incendium/issues"
+urls.Homepage = "https://github.com/coatl-dev/incendium"
+urls.Source = "https://github.com/coatl-dev/incendium"
+urls.Tracker = "https://github.com/coatl-dev/incendium/issues"
 
 [tool.setuptools]
 package-dir = { "" = "stubs" }

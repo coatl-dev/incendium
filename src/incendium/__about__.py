@@ -8,7 +8,7 @@ configuration.
 
 __title__ = "incendium"
 __description__ = "Package that extends and wraps the Ignition Scripting API"
-__url__ = "https://github.com/ignition-devs/incendium"
+__url__ = "https://github.com/coatl-dev/incendium"
 __version__ = "2026.12.2"
 __author__ = "César Román"
 __author_email__ = "cesar@coatl.dev"

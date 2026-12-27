@@ -1,21 +1,19 @@
 # Changes here will be overwritten by Copier
-_commit: 0.6.19
+_commit: 0.7.0
 _src_path: gh:coatl-dev/ignition-copier-templates
 author_email: cesar@coatl.dev
 author_fullname: César Román
 copyright_holder: coatl.dev
 copyright_year: 2018-2026
-github_org: ignition-devs
+github_org: coatl-dev
 github_repo: incendium
-main_branch: main
+main_branch: coatl
 project_description: Package that extends and wraps the Ignition Scripting API
 project_development_status: 5 - Production/Stable
 project_license: MIT
 project_name: incendium
 project_type: jython
 project_version: 2026.12.2
-registry_url: https://upload.pypi.org/legacy/
-registry_username: __token__
-upload_registry: true
+provenance: true
 use_sourcery: true
 
