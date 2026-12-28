@@ -13,7 +13,7 @@ project_development_status: 5 - Production/Stable
 project_license: MIT
 project_name: incendium
 project_type: jython
-project_version: 2026.12.3
+project_version: 2026.12.4
 publish_with_attestations: true
 registry_url: https://upload.pypi.org/legacy/
 upload_registry: true
