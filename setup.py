@@ -2,6 +2,7 @@
 # pylint: skip-file
 """Package that extends and wraps the Ignition Scripting API"""
 
+import tarfile
 from codecs import open
 from os import path
 from setuptools import find_packages, setup
@@ -15,6 +16,11 @@ with open(path.join(HERE, "src", "incendium", "__about__.py"), "r") as f:
 LONG_DESCRIPTION = ""
 with open("README.md", "r", "utf-8") as f:
     LONG_DESCRIPTION = f.read()
+
+# Python 2.7 defaults to GNU tar headers, but PyPI requires pax format
+# for source distributions.
+tarfile.DEFAULT_FORMAT = tarfile.PAX_FORMAT
+tarfile.TarFile.format = tarfile.PAX_FORMAT
 
 setup(
     name=ABOUT["__title__"],
@@ -50,9 +56,8 @@ setup(
         "typing;platform_python_implementation == 'Jython'",
     ],
     project_urls={
-        "Documentation": "https://github.com/ignition-devs/incendium/wiki",
-        "Funding": "https://github.com/sponsors/cesarcoatl",
-        "Source": "https://github.com/ignition-devs/incendium",
-        "Tracker": "https://github.com/ignition-devs/incendium/issues",
+        "Documentation": "https://github.com/coatl-dev/incendium/wiki",
+        "Source": "https://github.com/coatl-dev/incendium",
+        "Tracker": "https://github.com/coatl-dev/incendium/issues",
     },
 )
