@@ -5,6 +5,9 @@ on:
     types:
       - published
 
+permissions:
+  contents: read
+
 jobs:
   tox-package:
     uses: coatl-dev/workflows/.github/workflows/tox-docker.yml@fb09a4b9a0f071c947822b90fb94a6f1e39a66c3 # v7.1.9
@@ -20,21 +23,54 @@ jobs:
 
   pypi-publish-package:
     needs: [tox-package, tox-stubs]
-    uses: coatl-dev/workflows/.github/workflows/pypi-upload.yml@fb09a4b9a0f071c947822b90fb94a6f1e39a66c3 # v7.1.9
-    with:
-      python-version: '2.7'
-      url: 'https://upload.pypi.org/legacy/'
-      username: '__token__'
-    secrets:
-      password: ${{ secrets.PYPI_API_TOKEN_INCENDIUM_PKG }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+
+      - name: Build and check package
+        uses: coatl-dev/actions/pypi-upload@b3c36c73dc16c5ef69450c65c576ec21732ccc78 # v7.1.7
+        with:
+          python-version: '2.7'
+          dry-run: 'true'
+
+      - name: Publish package to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: 'https://upload.pypi.org/legacy/'
+          attestations: true
+          packages-dir: dist/
 
   pypi-publish-stubs:
     needs: [tox-package, tox-stubs]
-    uses: coatl-dev/workflows/.github/workflows/pypi-upload.yml@fb09a4b9a0f071c947822b90fb94a6f1e39a66c3 # v7.1.9
-    with:
-      python-version: '3.12'
-      url: 'https://upload.pypi.org/legacy/'
-      username: '__token__'
-      working-directory: 'stubs'
-    secrets:
-      password: ${{ secrets.PYPI_API_TOKEN_INCENDIUM_STUBS }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: 'false'
+
+      - name: Build and check stubs package
+        uses: coatl-dev/actions/pypi-upload@b3c36c73dc16c5ef69450c65c576ec21732ccc78 # v7.1.7
+        with:
+          python-version: '3.12'
+          working-directory: stubs
+          dry-run: 'true'
+
+      - name: Publish stubs to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: 'https://upload.pypi.org/legacy/'
+          attestations: 'true'
+          packages-dir: stubs/dist/
+
