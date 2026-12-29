@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier
-_commit: 0.8.3
+_commit: 0.8.6
 _src_path: gh:coatl-dev/ignition-copier-templates
 author_email: cesar@coatl.dev
 author_fullname: César Román
@@ -15,7 +15,6 @@ project_name: incendium
 project_type: jython
 project_version: 2026.12.4
 publish_with_attestations: true
-registry_url: https://upload.pypi.org/legacy/
-upload_registry: true
+upload_pypi: true
 use_sourcery: true
 

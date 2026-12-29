@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.release.tag_name }}
-          persist-credentials: false
+          persist-credentials: 'false'
 
       - name: Build and check package
         uses: coatl-dev/actions/pypi-upload@b3c36c73dc16c5ef69450c65c576ec21732ccc78 # v7.1.7
@@ -42,10 +42,6 @@ jobs:
 
       - name: Publish package to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
-        with:
-          repository-url: 'https://upload.pypi.org/legacy/'
-          attestations: 'true'
-          packages-dir: dist/
 
   pypi-publish-stubs:
     needs: [tox-package, tox-stubs]
@@ -70,7 +66,5 @@ jobs:
       - name: Publish stubs to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
-          repository-url: 'https://upload.pypi.org/legacy/'
-          attestations: 'true'
-          packages-dir: stubs/dist/
+          packages-dir: stubs/dist
 
