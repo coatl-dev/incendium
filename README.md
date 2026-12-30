@@ -1,5 +1,8 @@
 # incendium
 
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/incendium)](https://pypi.org/project/incendium/)
+[![PyPI - Version](https://img.shields.io/pypi/v/incendium)](https://pypi.org/project/incendium/)
+[![PyPI - Downloads](https://static.pepy.tech/badge/incendium)](https://pepy.tech/projects/incendium)
 [![ci](https://github.com/coatl-dev/incendium/actions/workflows/ci.yml/badge.svg)](https://github.com/coatl-dev/incendium/actions/workflows/ci.yml)
 
 For more information, please refer to the [Wiki].

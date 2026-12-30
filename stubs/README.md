@@ -1,9 +1,8 @@
 # incendium-stubs
 
-<!--- Badges --->
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/incendium-stubs)](https://pypi.org/project/incendium-stubs/)
 [![PyPI - Version](https://img.shields.io/pypi/v/incendium-stubs)](https://pypi.org/project/incendium-stubs/)
-[![PyPI - Downloads](https://pepy.tech/badge/incendium-stubs)](https://pepy.tech/project/incendium-stubs)
+[![PyPI - Downloads](https://static.pepy.tech/badge/incendium-stubs)](https://pepy.tech/projects/incendium-stubs)
 
 Package that extends and wraps the Ignition Scripting API
 
